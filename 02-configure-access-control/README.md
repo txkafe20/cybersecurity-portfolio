@@ -1,25 +1,23 @@
-# Identity & Access Management: Server-Based Authentication (TACACS+ & RADIUS)
+# Network Security: Configure Access Control
 
 ## Overview
-This lab demonstrates how to replace local, standalone router passwords with centralized **AAA (Authentication, Authorization, and Accounting)** using **TACACS+** and **RADIUS** servers in Cisco Packet Tracer. Centralizing access control improves visibility, simplifies credential management, and aligns with enterprise IAM practices.
+This lab demonstrates how to implement **Access Control Lists (ACLs)** and device-level access control policies in Cisco Packet Tracer to restrict unauthorized traffic and enforce the **Principle of Least Privilege** across network segments.
 
 ## Lab Environment & Tools
 * **Platform:** Cisco Packet Tracer
-* **Technologies:** Cisco IOS CLI, AAA Framework, TACACS+, RADIUS, Local Fallback Authentication
+* **Technologies:** Cisco IOS CLI, Access Control Lists (ACLs), Traffic Filtering, Network Segmentation
 
 ## Objectives Completed
-* **Centralized Authentication Server Setup:** Configured TACACS+ and RADIUS servers to validate administrative user credentials across network devices.
-* **AAA Enablement & Method Lists:** Enabled AAA (`aaa new-model`) on routers and defined authentication method lists pointing to the remote server first, with local database fallback to prevent lockout if the server goes offline.
-* **Console & VTY Access Enforcement:** Applied authentication policies to console and remote terminal (VTY/SSH) lines so every login attempt is verified against the central identity store.
-* **Protocol Verification:** Tested login behavior with valid credentials, invalid credentials, and simulated server failover to confirm fallback authentication worked as designed.
+* **Access Policy Design:** Defined explicit permit and deny rules to control which hosts and subnets can communicate with sensitive internal resources.
+* **ACL Configuration & Placement:** Created and applied ACL rules to the appropriate router interfaces and traffic directions (`in`/`out`) to drop unauthorized packets early.
+* **Implicit Deny Enforcement:** Leveraged default-deny behavior so any traffic not explicitly permitted is automatically blocked.
+* **Verification & Testing:** Validated permitted connections succeeded while unauthorized requests were blocked, confirming rule hit counts with `show access-lists`.
 
 ## Key Security Takeaways
-* **Centralized Identity Management:** Eliminates credential sprawl across individual devices and makes onboarding/offboarding faster and less error-prone.
-* **High Availability:** Using local database fallback ensures administrators do not lose access to critical infrastructure during an authentication server outage.
-* **TACACS+ vs. RADIUS:** Separates authentication/authorization and encrypts the entire packet payload in TACACS+ (ideal for device administration), while RADIUS encrypts only the password and combines authentication and authorization (commonly used for network access).
+* **Least Privilege:** Restricting host-to-host and subnet traffic limits lateral movement if an endpoint is compromised.
+* **Rule Order Matters:** ACL entries are evaluated top-down; placing specific permit/deny statements before broad rules prevents unintended blocks or bypasses.
 
 ## Screenshots
-*(Add 2–3 screenshots here after cropping out any course headers or grading banners)*
-* `screenshots/topology.png` — Network topology showing routers and AAA servers
-* `screenshots/aaa-config.png` — CLI output showing `aaa new-model`, server definitions, and method lists
-* `screenshots/auth-test.png` — Successful remote login verification using centralized credentials
+* `screenshots/topology.png` — Network topology showing segmented subnets
+* `screenshots/acl-config.png` — CLI output of configured access control rules
+* `screenshots/verification.png` — Output of `show access-lists` showing matched packet counts
