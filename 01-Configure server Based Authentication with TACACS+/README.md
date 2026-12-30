@@ -27,4 +27,4 @@ This lab demonstrates how to replace local, standalone router passwords with cen
 
 
 * ### Successful remote login verification using centralized credentials
-*  ![aaa-new-model](./screenshots/-auth-test.png)
+*  ![aaa-new-model](./screenshots/auth-test.png)
