@@ -20,6 +20,6 @@ This lab demonstrates how to replace local, standalone router passwords with cen
 
 ## Screenshots
 *(Add 2–3 screenshots here after cropping out any course headers or grading banners)*
-* `screenshots/topology.png` — Network topology showing routers and AAA servers
-* `screenshots/aaa-config.png` — CLI output showing `aaa new-model`, server definitions, and method lists
-* `screenshots/auth-test.png` — Successful remote login verification using centralized credentials
+* `./screenshots/topology.png` — Network topology showing routers and AAA servers
+* `./screenshots/aaa-config.png` — CLI output showing `aaa new-model`, server definitions, and method lists
+* `./screenshots/auth-test.png` — Successful remote login verification using centralized credentials
